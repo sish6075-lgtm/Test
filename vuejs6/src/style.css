@@ -1,0 +1,261 @@
+@import "tailwindcss"; */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #551b26;
+  --primary-color: #3b141c;
+  --white: #fff;
+}
+
+.nav {
+  background-color:var(--primary-color);
+  padding: 10px 50px;
+  position: relative; 
+}
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+
+}
+.nav .menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ROUTER LINKS */
+.nav .router {
+  display: flex;
+  font-size: 25px;
+  gap: 50px;
+}
+
+.nav .router a {
+  text-decoration: none;
+  color: white;
+  transition: all 250ms ease-in-out;
+}
+.nav .router a {
+  position: relative;
+  text-decoration: none;
+  color: white;
+  padding: 10px 15px;
+}
+
+/* underline effect */
+.nav .router a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  background: #ff7a00;
+  transition: 0.3s ease;
+  transform: translateX(-50%);
+}
+
+
+.nav .router a:hover::after {
+  width: 80%;
+}
+
+.nav .router a:hover {
+  background-color:yellow;
+  border-radius: 10px;
+  color: brown;
+}
+
+.nav .logo img {
+  width: 100px;
+  height: auto;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  border-radius: 8px; 
+}
+/* RIGHT SIDE */
+.nav .auth {
+  display: flex;
+  font-size: 20px;
+  align-items: center;
+  gap: 20px;
+}
+.nav .auth input {
+  position: relative;
+  padding:1px 1px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  color: var(--white);
+}
+
+.nav .auth a {
+  text-decoration: none;
+  color: black;
+}
+
+/* ICONS */
+.nav .icon {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  gap: 10px;
+  align-items: center;
+}
+.nav .auth a{
+  text-decoration: none;
+  color: #ff7a00; 
+  border-radius: 10px;
+  font-weight: bold;
+  transition: 0.3s;
+  color: white;
+}
+
+.nav .auth a:hover {
+  background-color:yellow;
+  border-radius: 10px;
+  color: brown;
+}
+  .nav .auth i{
+    position: absolute;
+    padding: 5px;
+    right: 170px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    
+    
+
+  }
+
+/*  RESPONSIVE */
+
+@media (max-width: 900px) {
+
+  .nav {
+    padding: 10px 20px;
+  }
+
+  .logo img {
+    width: 60px;
+  }
+
+  /* MENU DROPDOWN */
+  .nav .router {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: #222;
+
+    flex-direction: column;
+    align-items: center;
+
+    display: none;
+    padding: 10px 0;
+    z-index: 1000;
+  }
+
+  .nav .router.active {
+    display: flex;
+  }
+
+  .nav .router  {
+    padding: 10px;
+    width: 100%;
+    text-align: center;
+    color: yellow;
+  }
+
+  /* AUTH hidden */
+  .nav .auth {
+    display: none;
+  }
+
+  /* ICONS visible */
+  .nav .icon {
+    display: flex;
+  }
+}
+
+
+<template>
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+  />
+
+  <div>
+    <!-- NAVBAR -->
+    <div class="nav">
+      <div class="menu">
+
+        <!-- LOGO -->
+        <div class="logo">
+          <img
+            src="../assets/logoo-Picsart-BackgroundRemover.jpg"
+            alt=""
+          />
+        </div>
+
+        <!-- MENU -->
+        <div class="router" :class="{ active: isOpen }">
+          <router-link to="/">
+            Home
+            <i class="bi bi-house-door-fill"></i>
+          </router-link>
+
+          <router-link to="/aboutproducts">
+            About Products
+            <i class="bi bi-file-person-fill"></i>
+          </router-link>
+
+          <router-link to="/menu">
+            Menu
+            <i class="bi bi-menu-down"></i>
+          </router-link>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="auth">
+          <input type="search" placeholder="Search" />
+          <i class="bi bi-search"></i>
+         <router-link to="/login">
+            Login
+          </router-link>
+          
+        </div>
+
+        <!-- HAMBURGER -->
+        <div class="icon">
+          <router-link to="/login">
+            Login
+          </router-link>
+          <i
+            class="bi bi-list menu-icon"
+            @click="isOpen = !isOpen"
+          ></i>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PAGE -->
+    <router-view />
+  </div>
+</template>
+
+<script setup>
+import { ref } from "vue";
+
+const isOpen = ref(false);
+</script>
+
+
+
+

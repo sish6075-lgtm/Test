@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>vuejs4</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+<!-- 
+  <template>
+  <header>
+    <main>
+      <div class="hero-section">
+
+        <div class="section-content">
+
+      
+          <div class="hero-details">
+            <h2 class="title">
+              {{ displayText }}<span class="cursor">|</span>
+            </h2><br>
+            <h3 class="subtitle">
+              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Rem, dolor!. Lorem ipsum dolor, sit amet consectetur adipisicing elit. Molestiae, sint.
+            </h3><br>
+            <p>
+              Lorem ipsum dolor sit ametlore Lorem ipsum dolor sit amet. <br>
+              adipisicing elit.
+            </p><br>
+
+            <div class="button">
+              <a href="#" class="button order-now">Order Now</a>
+              <a href="#" class="button contact-us">Contact Us</a>
+            </div>
+          </div>
+
+          
+          <div class="hero-image-wrapper">
+            <img src="https://png.pngtree.com/png-vector/20240623/ourmid/pngtree-flying-cup-of-coffee-with-splash-and-png-image_12831547.png" alt="">
+          </div>
+
+        </div>
+      </div>
+    
+       <div class="about-section">
+        <div class="section-contant">
+          <div class="about-imge-wrapper">
+            <img src="../assets/image.png" alt=""
+            class="about-image">
+          </div>
+          <div class="about-datails">
+            <h2 class="section-tittle">About us</h2>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.
+               Natus, consequuntur porro blanditiis rerum itaque eligendi optio sapiente tenetur accusantium, eos magnam. 
+               Quidem dolor maxime possimus perspiciatis, ipsum sunt blanditiis at minus provident saepe maiores necessitatibus est, 
+               mollitia ex nam odit? Ad quae consectetur placeat reiciendis voluptas nostrum facilis consequatur non.</p>
+            <div class="social-link-link">
+            <i class="bi bi-facebook"></i>
+            <i class="bi bi-messenger"></i>
+            <i class="bi bi-meta"></i>
+            <i class="bi bi-whatsapp"></i>
+            </div>
+          </div> 
+        </div>
+       </div>
+    </main>
+  </header>
+</template>
+<script>
+export default {
+  data() {
+    return {
+      text: "Coffee Shop",
+      displayText: "",
+      index: 0,
+      isDeleting: false
+    };
+  },
+  mounted() {
+    this.typeEffect();
+  },
+  methods: {
+    typeEffect() {
+      if (!this.isDeleting) {
+        // typing
+        this.displayText = this.text.substring(0, this.index + 1);
+        this.index++;
+
+        if (this.index === this.text.length) {
+          this.isDeleting = true;
+          setTimeout(this.typeEffect, 3000); // pause
+          return;
+        }
+      } else {
+        // deleting
+        this.displayText = this.text.substring(0, this.index - 1);
+        this.index--;
+
+        if (this.index === 0) {
+          this.isDeleting = false;
+        }
+      }
+
+      setTimeout(this.typeEffect, this.isDeleting ? 80 : 120);
+    }
+  }
+};
+</script> -->
+<!-- 
+<style >
+:root {
+  --primary-color: #3b141c;
+  --white: #fff;
+}
+
+.hero-section {
+  background-color: var(--primary-color);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 80px;
+}
+
+.section-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+/* TEXT */
+.hero-details {
+  color: var(--white);
+  max-width: 500px;
+}
+
+/* IMAGE */
+.hero-image-wrapper img {
+  width: 500px;
+}
+.title{
+  font-size: 30px;
+  font-family: Lucida Calligraphy;
+}
+
+/* BUTTON */
+.button{
+  padding: 10px 50px;
+  border-radius: 20px;
+  text-decoration: none;
+  margin-top: 20px;
+  transition: all 0.3s ease;
+  
+}
+
+.order-now {
+  background: orange;
+  color: black;
+}
+
+.contact-us {
+  border: 1px solid white;
+  color: white;
+}
+.order-now:hover {
+  background: #ff7a00;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+.contact-us:hover {
+  background: white;
+  color: black;
+  transform: translateY(-3px);
+} 
+@media (max-width: 900px) {
+
+  .hero-section {
+    padding: 40px 20px;
+    min-height: auto;
+  }
+
+  .section-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .hero-details {
+    max-width: 100%;
+  }
+
+  .hero-details h2 {
+    font-size: 28px;
+  }
+
+  .hero-details h3 {
+    font-size: 16px;
+  }
+
+  .hero-image-wrapper img {
+    width: 250px;
+    max-width: 100%;
+  }
+
+  .button-group {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+.about-section{
+  padding: 120px 0;
+
+}
+.about-section .section-contant{
+  display: flex;
+  gap: 50px;
+  align-items: center;
+  justify-content: space-around;
+}
+.about-section .about-imge-wrapper .about-image{
+  width: 400px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 100%;
+}
+@media (max-width: 600px) {
+
+  .hero-section {
+    padding: 30px 15px;
+  }
+
+  .hero-details h2 {
+    font-size: 24px;
+  }
+
+  .hero-details h3 {
+    font-size: 14px;
+  }
+
+  .hero-image-wrapper img {
+    width: 220px;
+  }
+
+  .button-group {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn {
+    width: 80%;
+    text-align: center;
+  }
+} -->
+ 
+</style>

@@ -1,0 +1,318 @@
+@import "tailwindcss";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --white: #fff;
+  --dark: #1f1f1f;
+  --primary: #ff7a00;
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+
+  /* background: rgba(255, 255, 255, 0.9); */
+  backdrop-filter: blur(10px);
+
+  padding: 12px 60px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+}
+
+.nav .menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.nav .logo img {
+  width: 60px;
+  border-radius: 16px;
+  transition: 0.3s ease;
+  box-shadow: var(--shadow);
+}
+
+.nav .logo img:hover {
+  transform: scale(1.05);
+}
+
+
+.nav .router {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav .router a {
+  position: relative;
+  text-decoration: none;
+  color: var(--dark);
+  font-size: 18px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 14px;
+  transition: all 0.3s ease;
+}
+
+.nav .router a:hover {
+  background: rgba(255, 122, 0, 0.1);
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.nav .router a::after {
+  content: "";
+  position: absolute;
+
+  left: 50%;
+  bottom: 6px;
+
+  width: 0;
+  height: 3px;
+
+  background: var(--primary);
+  border-radius: 10px;
+
+  transform: translateX(-50%);
+  transition: width 0.3s ease;
+}
+
+.nav .router a:hover::after {
+  width: 65%;
+}
+
+.nav .router a.router-link-active {
+  color: var(--primary);
+  background: rgba(255, 122, 0, 0.1);
+}
+
+.nav .auth {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.nav .auth a {
+  text-decoration: none;
+  color: white;
+  background: var(--primary);
+
+  padding: 10px 20px;
+  border-radius: 14px;
+
+  font-weight: 600;
+
+  transition: 0.3s ease;
+  box-shadow: var(--shadow);
+}
+
+.nav .auth a:hover {
+  transform: translateY(-3px);
+  opacity: 0.9;
+}
+
+
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search input {
+  width: 220px;
+  padding: 10px 45px 10px 15px;
+
+  border: 2px solid #e5e7eb;
+  border-radius: 30px;
+
+  outline: none;
+
+  font-size: 16px;
+  transition: 0.3s ease;
+
+  background: #f9fafb;
+}
+
+.search input:focus {
+  border-color: black;
+}
+
+.search input:hover {
+  border-color: var(--primary);
+}
+
+.search i {
+  position: absolute;
+  right: 15px;
+
+  color: #6b7280;
+  font-size: 18px;
+
+  pointer-events: none;
+}
+
+
+.nav .icon {
+  display: none;
+  font-size: 32px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.nav .icon:hover {
+  color: var(--primary);
+}
+
+@media (max-width: 900px) {
+  .nav {
+    padding: 15px 25px;
+  }
+
+  .nav .menu {
+    gap: 10px;
+  }
+
+  .nav .logo img {
+    width: 55px;
+  }
+
+  .nav .router {
+    position: absolute;
+
+    top: 85px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 92%;
+
+    background: rgba(34, 34, 34, 0.95);
+    backdrop-filter: blur(12px);
+
+    border-radius: 24px;
+    padding: 25px;
+
+    flex-direction: column;
+    gap: 18px;
+
+    display: none;
+
+    box-shadow: var(--shadow);
+  }
+
+  .nav .router.active {
+    display: flex;
+  }
+
+  .nav .router a {
+    width: 100%;
+    text-align: center;
+
+    color: white;
+    font-size: 18px;
+    padding: 14px;
+
+    border-radius: 12px;
+  }
+
+  .nav .router a:hover {
+    background: rgba(255, 122, 0, 0.2);
+  }
+
+  .nav .auth {
+    display: none;
+  }
+
+  .nav .icon {
+    display: flex;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .search input {
+    width: 100%;
+  }
+}
+
+
+@media (max-width: 500px) {
+  .nav {
+    padding: 12px 16px;
+  }
+
+  .nav .menu {
+    gap: 8px;
+  }
+
+  .nav .logo img {
+    width: 48px;
+    border-radius: 12px;
+  }
+
+  .nav .router {
+    width: 95%;
+    top: 78px;
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  .nav .router a {
+    font-size: 16px;
+    padding: 12px;
+  }
+
+  .nav .icon {
+    font-size: 28px;
+  }
+
+  .search input {
+    font-size: 14px;
+    padding: 10px 40px 10px 14px;
+  }
+
+  .search i {
+    font-size: 16px;
+    right: 14px;
+  }
+}
+
+
+@media (max-width: 360px) {
+  .nav {
+    padding: 10px 12px;
+  }
+
+  .nav .logo img {
+    width: 42px;
+  }
+
+  .nav .icon {
+    font-size: 24px;
+  }
+
+  .nav .router {
+    top: 72px;
+    padding: 16px;
+  }
+
+  .nav .router a {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .search input {
+    font-size: 13px;
+  }
+}
